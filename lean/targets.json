@@ -24,6 +24,30 @@
           "value": "该不等式约束量子比特 $A$ 与其余三个量子比特分别共享的自旋关联的总强度。原文指出，这个不等式足以将式 (28) 的四量子比特导引椭球体积上界推广到混态。"
         }
       },
+      "review": {
+        "boundary_cases": "Normalization admits product states, entangled states and singular two-qubit marginals. The all-zero basis ket has one unit ZZ entry per pair and attains the bound with equality.",
+        "correspondence": {
+          "conclusion": "The sum for partners B, C and D of the nine squared real two-body correlations per partner is at most three, exactly the three trace terms in Eq. (36).",
+          "correspondence": "The finite partial-trace identity identifies each reduced-state correlation with the full-space expectation. Hermiticity and trace cyclicity make it real, and the trace of each matrix times its transpose is the sum of its entry squares.",
+          "definitions": "The two-body spin matrix is defined in § II, Eq. (2), by a two-qubit trace against Pauli operators. In Lean the pair operator is extended by identities on the two complementary qubits.",
+          "hypotheses": "The four subsystems are qubits and the state is pure. The ket representative is normalized by star ψ ⬝ᵥ ψ = 1. Every ket satisfying this condition is included.",
+          "reviewer": "site-review-z5cpXVhXC7e-V_nGqkt4POl8VidVMu6ZCvLAfAXB_fg",
+          "scope": "The proposition is the pure-state correlation conjecture in Eq. (36). The canonical Eq. (35) is a result in the paper, and the mixed-state extension of the steering-volume Eq. (28) is a separate question.",
+          "source_statement": "In arXiv:1606.02390v2, § III C, page 6, Eq. (36) asks whether all pure four-qubit states satisfy the sum of the AB, AC and AD correlation trace terms bounded above by three. The question is repeated in § V on page 8."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrices, complex conjugation, and finite products and sums. The proof candidate separately imports TrureTuring at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The complex amplitude space has one coordinate for each of sixteen four-bit strings. Each pair index selects one of B, C and D, and each Pauli index selects one of X, Y and Z.",
+        "evidence": {
+          "audit_sha256": "324953034704d5115365d207dd3177037982ee9f9e4f669e9c9a3083058924e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c11797d58a4ed15a3e7abf443f02c95bfefc670ce64205fe47d98f32ead9b90f"
+        },
+        "nonvacuity": "The all-zero computational basis ket has squared norm one and is an explicit inhabitant of the hypotheses. Its three squared ZZ entries add to three.",
+        "preparer": "site-publication-ac35c194f0a9b2820328c6f74d7188887e22ec6c",
+        "reviewer": "site-review-z5cpXVhXC7e-V_nGqkt4POl8VidVMu6ZCvLAfAXB_fg",
+        "source_sha256": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625",
+        "target_digest": "4f6f3c7964f4ceb707fea02af7b0f63b548a0510a0e2ea19a419a5ab0ee6859a"
+      },
       "source": {
         "authors": [
           "Shuming Cheng",
@@ -37,7 +61,7 @@
         "revision": "ac35c194f0a9b2820328c6f74d7188887e22ec6c",
         "sha256": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f6f3c7964f4ceb707fea02af7b0f63b548a0510a0e2ea19a419a5ab0ee6859a"
     }
   }
