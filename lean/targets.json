@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171717-760F-FourQubitCorrelationMonogamy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every pure four-qubit state satisfies the following bound on its pairwise spin correlations.\n\n$$\n\\operatorname{Tr}(T_{AB}T_{AB}^{\\top}) + \\operatorname{Tr}(T_{AC}T_{AC}^{\\top}) + \\operatorname{Tr}(T_{AD}T_{AD}^{\\top}) \\le 3.\n$$",
+          "title": "Cheng–Milne–Hall–Wiseman’s four-qubit pair-correlation monogamy conjecture",
+          "value": "The inequality bounds the combined strength of the spin correlations that qubit $A$ shares with each of the three other qubits. The paper identifies it as sufficient to extend the four-qubit steering-ellipsoid volume bound in Eq. (28) to mixed states."
+        },
+        "zh": {
+          "statement": "证明每个四量子比特纯态的成对自旋关联都满足下列不等式。\n\n$$\n\\operatorname{Tr}(T_{AB}T_{AB}^{\\top}) + \\operatorname{Tr}(T_{AC}T_{AC}^{\\top}) + \\operatorname{Tr}(T_{AD}T_{AD}^{\\top}) \\le 3.\n$$",
+          "title": "Cheng–Milne–Hall–Wiseman 四量子比特成对关联单配性猜想",
+          "value": "该不等式约束量子比特 $A$ 与其余三个量子比特分别共享的自旋关联的总强度。原文指出，这个不等式足以将式 (28) 的四量子比特导引椭球体积上界推广到混态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shuming Cheng",
+          "Antony Milne",
+          "Michael J. W. Hall",
+          "Howard M. Wiseman"
+        ],
+        "locator": "§ III C, p. 6, Eq. (36), in the paragraph beginning “Finally, we conjecture that inequality (35) generalises”. The conjecture is restated in § V, p. 8.",
+        "path": "README.md",
+        "prior_credit": "Cheng, Milne, Hall, and Wiseman proved the bound for canonical pure states in Eq. (35) and conjectured Eq. (36) for all pure four-qubit states. TrureTuring proves the full conjecture in D5.S3.QuantumStates.FourQubitCorrelationMonogamy.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "ac35c194f0a9b2820328c6f74d7188887e22ec6c",
+        "sha256": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625"
+      },
+      "state": "preparing",
+      "target_digest": "4f6f3c7964f4ceb707fea02af7b0f63b548a0510a0e2ea19a419a5ab0ee6859a"
+    }
+  }
 }
