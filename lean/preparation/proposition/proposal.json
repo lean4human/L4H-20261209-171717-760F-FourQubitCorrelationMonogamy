@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $|\\psi\\rangle$ be a unit vector in $(\\mathbb{C}^2)^{\\otimes 4}$, with qubits labeled $A,B,C,D$.",
+      "id": "normalized-state",
+      "lean_fragment": "∀ ψ : (Fin 4 → Fin 2) → ℂ, star ψ ⬝ᵥ ψ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $X\\in\\{B,C,D\\}$, let $\\rho_{AX}$ be the reduced density matrix of $|\\psi\\rangle\\langle\\psi|$ obtained by tracing out the other two qubits.",
+      "id": "reduced-states",
+      "lean_fragment": "    ∏ q : Fin 4,\n      (if q = 0 then chengEtAlPauli i\n       else if q = target.succ then chengEtAlPauli j\n       else 1) (row q) (col q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the Pauli matrices $\\sigma_1,\\sigma_2,\\sigma_3$ in the order $x,y,z$",
+      "id": "pauli-basis",
+      "lean_fragment": "noncomputable def chengEtAlPauli (i : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ :=\n  let x : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n  let z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n  ![x, Complex.I • (x * z), z] i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define the real correlation matrix by $(T_{AX})_{ij} = \\operatorname{Tr}\\bigl(\\rho_{AX}(\\sigma_i \\otimes \\sigma_j)\\bigr)$ for $i,j\\in\\{1,2,3\\}$.",
+      "id": "correlation-entries",
+      "lean_fragment": "noncomputable def chengEtAlCorrelation (ψ : (Fin 4 → Fin 2) → ℂ) (target i j : Fin 3) : ℝ :=\n  (trace (vecMulVec ψ (star ψ) * chengEtAlPairOperator target i j)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $\\operatorname{Tr}(T_{AX}T_{AX}^{\\top}) = \\sum_{i,j=1}^{3}(T_{AX})_{ij}^{2}$.",
+      "id": "trace-square-sum",
+      "lean_fragment": "∑ i : Fin 3, ∑ j : Fin 3, chengEtAlCorrelation ψ target i j ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every pure four-qubit state satisfies the following bound on its pairwise spin correlations.\n\n$$\n\\operatorname{Tr}(T_{AB}T_{AB}^{\\top}) + \\operatorname{Tr}(T_{AC}T_{AC}^{\\top}) + \\operatorname{Tr}(T_{AD}T_{AD}^{\\top}) \\le 3.\n$$",
+      "id": "universal-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ψ : (Fin 4 → Fin 2) → ℂ, star ψ ⬝ᵥ ψ = 1 →\n    ∑ target : Fin 3, ∑ i : Fin 3, ∑ j : Fin 3, chengEtAlCorrelation ψ target i j ^ 2 ≤ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac35c194f0a9b2820328c6f74d7188887e22ec6c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the three two-qubit trace terms as twenty-seven real squared Pauli expectations of a normalized four-qubit ket. The separate proof candidate imports the fixed TrureTuring theorem and identifies its pair operators with the target's.",
+      "credit": "Shuming Cheng, Antony Milne, Michael J. W. Hall and Howard M. Wiseman proved the canonical case in Eq. (35) and posed the unrestricted pure-state conjecture in Eq. (36) in 2016. TrureTuring's fixed result supplies the formal proof of that conjecture.",
+      "motivation": "The conjecture bounds the total squared spin correlations that qubit A shares individually with B, C and D. The authors identify the bound as sufficient to extend their four-qubit steering-volume inequality to mixed states.",
+      "statement": "Prove that every pure four-qubit state satisfies the following bound on its pairwise spin correlations.\n\n$$\n\\operatorname{Tr}(T_{AB}T_{AB}^{\\top}) + \\operatorname{Tr}(T_{AC}T_{AC}^{\\top}) + \\operatorname{Tr}(T_{AD}T_{AD}^{\\top}) \\le 3.\n$$",
+      "title": "Cheng–Milne–Hall–Wiseman’s four-qubit pair-correlation monogamy conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标将三个约化态关联矩阵的迹项改写为归一化四量子比特纯态上的二十七项实 Pauli 期望值平方。解答候选对齐成对算符后引用 TrureTuring 的固定定理。",
+      "credit": "Shuming Cheng、Antony Milne、Michael J. W. Hall 和 Howard M. Wiseman 于 2016 年在式 (35) 证明典范纯态情形，并在式 (36) 提出对所有纯四量子比特态的猜想。TrureTuring 固定提交中的 result 提供该猜想的形式化证明。",
+      "motivation": "该猜想约束量子比特 A 分别与 B、C、D 共享的自旋关联的平方总和。作者指出，这个上界足以将四量子比特导引椭球的体积不等式推广到混态。",
+      "statement": "证明每个四量子比特纯态的成对自旋关联都满足下列不等式。\n\n$$\n\\operatorname{Tr}(T_{AB}T_{AB}^{\\top}) + \\operatorname{Tr}(T_{AC}T_{AC}^{\\top}) + \\operatorname{Tr}(T_{AD}T_{AD}^{\\top}) \\le 3.\n$$",
+      "title": "Cheng–Milne–Hall–Wiseman 四量子比特成对关联单配性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171717-760F-FourQubitCorrelationMonogamy",
+  "review_scope": {
+    "boundary_cases": "Normalization admits product states, entangled states and singular two-qubit marginals. The all-zero basis ket has one unit ZZ entry per pair and attains the bound with equality.",
+    "correspondence": {
+      "conclusion": "The sum for partners B, C and D of the nine squared real two-body correlations per partner is at most three, exactly the three trace terms in Eq. (36).",
+      "correspondence": "The finite partial-trace identity identifies each reduced-state correlation with the full-space expectation. Hermiticity and trace cyclicity make it real, and the trace of each matrix times its transpose is the sum of its entry squares.",
+      "definitions": "The two-body spin matrix is defined in § II, Eq. (2), by a two-qubit trace against Pauli operators. In Lean the pair operator is extended by identities on the two complementary qubits.",
+      "hypotheses": "The four subsystems are qubits and the state is pure. The ket representative is normalized by star ψ ⬝ᵥ ψ = 1. Every ket satisfying this condition is included.",
+      "reviewer": "site-review-z5cpXVhXC7e-V_nGqkt4POl8VidVMu6ZCvLAfAXB_fg",
+      "scope": "The proposition is the pure-state correlation conjecture in Eq. (36). The canonical Eq. (35) is a result in the paper, and the mixed-state extension of the steering-volume Eq. (28) is a separate question.",
+      "source_statement": "In arXiv:1606.02390v2, § III C, page 6, Eq. (36) asks whether all pure four-qubit states satisfy the sum of the AB, AC and AD correlation trace terms bounded above by three. The question is repeated in § V on page 8."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrices, complex conjugation, and finite products and sums. The proof candidate separately imports TrureTuring at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The complex amplitude space has one coordinate for each of sixteen four-bit strings. Each pair index selects one of B, C and D, and each Pauli index selects one of X, Y and Z.",
+    "nonvacuity": "The all-zero computational basis ket has squared norm one and is an explicit inhabitant of the hypotheses. Its three squared ZZ entries add to three.",
+    "preparer": "site-publication-ac35c194f0a9b2820328c6f74d7188887e22ec6c",
+    "reviewer": "site-review-z5cpXVhXC7e-V_nGqkt4POl8VidVMu6ZCvLAfAXB_fg",
+    "source_sha256": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625",
+    "target_digest": "4f6f3c7964f4ceb707fea02af7b0f63b548a0510a0e2ea19a419a5ab0ee6859a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shuming Cheng",
+      "Antony Milne",
+      "Michael J. W. Hall",
+      "Howard M. Wiseman"
+    ],
+    "locator": "§ III C, p. 6, Eq. (36), in the paragraph beginning “Finally, we conjecture that inequality (35) generalises”. The conjecture is restated in § V, p. 8.",
+    "path": "README.md",
+    "prior_credit": "Cheng, Milne, Hall, and Wiseman proved the bound for canonical pure states in Eq. (35) and conjectured Eq. (36) for all pure four-qubit states. TrureTuring proves the full conjecture in D5.S3.QuantumStates.FourQubitCorrelationMonogamy.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "ac35c194f0a9b2820328c6f74d7188887e22ec6c",
+    "sha256": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625"
+  },
+  "source_digest": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625",
+  "sources": {
+    "README.md": {
+      "sha256": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n/-- The Pauli spin matrices in the order X, Y, Z. -/\nnoncomputable def chengEtAlPauli (i : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ :=\n  let x : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n  let z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n  ![x, Complex.I • (x * z), z] i\n\n/-- Pauli `i` acts on A, Pauli `j` acts on B, C or D, and identity acts elsewhere. -/\nnoncomputable def chengEtAlPairOperator (target i j : Fin 3) :\n    Matrix (Fin 4 → Fin 2) (Fin 4 → Fin 2) ℂ :=\n  Matrix.of fun row col =>\n    ∏ q : Fin 4,\n      (if q = 0 then chengEtAlPauli i\n       else if q = target.succ then chengEtAlPauli j\n       else 1) (row q) (col q)\n\n/-- The reduced-state correlation entry as an expectation in the four-qubit state. -/\nnoncomputable def chengEtAlCorrelation (ψ : (Fin 4 → Fin 2) → ℂ) (target i j : Fin 3) : ℝ :=\n  (trace (vecMulVec ψ (star ψ) * chengEtAlPairOperator target i j)).re\n\n/-- Cheng–Milne–Hall–Wiseman (2016), Eq. (36). -/\ndef wishpool_target_prop : Prop :=\n  ∀ ψ : (Fin 4 → Fin 2) → ℂ, star ψ ⬝ᵥ ψ = 1 →\n    ∑ target : Fin 3, ∑ i : Fin 3, ∑ j : Fin 3, chengEtAlCorrelation ψ target i j ^ 2 ≤ 3\n",
+    "state": "preparing",
+    "target_digest": "4f6f3c7964f4ceb707fea02af7b0f63b548a0510a0e2ea19a419a5ab0ee6859a"
+  },
+  "target_id": "proposition"
+}
