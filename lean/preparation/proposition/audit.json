@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Product kets, entangled kets and kets with zero amplitudes all satisfy the domain requirement when their total squared norm is one.",
+      "clause": "normalized-state",
+      "conclusion": "Each normalized ket yields its pure-state rank-one density matrix. Multiplication of the ket by a unit complex phase leaves that density matrix unchanged.",
+      "definitions": "Using the ordered computational basis of A, B, C and D, a four-qubit ket is represented by one complex amplitude for each basis string.",
+      "dependencies": "The basis uses Fin 4 → Fin 2, and Mathlib supplies the finite inner product and complex conjugation in the normalization expression.",
+      "hypotheses": "The equality star ψ ⬝ᵥ ψ = 1 means that the sum of the squared moduli of all sixteen amplitudes is one.",
+      "nonvacuity": "The basis ket with amplitude one at 0000 and zero at the other fifteen indices satisfies the normalization equality.",
+      "quantifiers": "Every complex amplitude function on the sixteen four-bit basis strings is quantified before the normalization implication.",
+      "scope_and_credit": "Cheng, Milne, Hall and Wiseman quantify over all pure four-qubit states in Eq. (36) on page 6, so the canonical condition from Eq. (35) is absent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same identity applies to X = D at the last tensor position and to rank-deficient pair marginals, including pure product marginals.",
+      "clause": "reduced-states",
+      "conclusion": "Summing those equal-index entries over the two complementary bits gives the entries of ρ_AX. Thus the full-space pair expectation equals the reduced-space expectation.",
+      "definitions": "Position zero denotes A. The successor of the partner index gives positions one, two and three, in the order B, C and D. The two other factors are identities.",
+      "dependencies": "The correspondence is the finite-index partial-trace identity applied to the entrywise tensor product in chengEtAlPairOperator.",
+      "hypotheses": "For the normalized ket in this target the full density is ψψ†. The identity factors enforce equal row and column indices on the two traced sites.",
+      "nonvacuity": "For the all-zero basis ket every two-qubit marginal is the projector onto 00, so the Z on A and Z on the partner give expectation one.",
+      "quantifiers": "The partner runs through B, C and D, with one independently chosen Pauli index at A and one at that partner for each pair.",
+      "scope_and_credit": "Eq. (2) on page 2 defines the two-body expectation for a two-qubit density matrix. Eq. (36) uses this definition on its three AX marginals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero yields X, index one yields Y and index two yields Z. The identity factors on the unused sites are supplied by the pair operator.",
+      "clause": "pauli-basis",
+      "conclusion": "The order X, Y, Z agrees with the manuscript's x, y, z labels, and gives the tensor factors for each of the nine ordered pairs of Pauli directions.",
+      "definitions": "The first and last matrices are the standard X and Z matrices. Multiplying XZ by the imaginary unit gives entries −i and i off the diagonal, hence the standard Y matrix.",
+      "dependencies": "Mathlib supplies the matrix product, complex scalar action and finite tuple selection used to express these matrices.",
+      "hypotheses": "The matrices have size two by two over the complex numbers and act on single qubits. Their definition needs no hypothesis on the amplitudes.",
+      "nonvacuity": "The finite direction set has exactly three elements, and the order assigns an explicit Hermitian matrix to each one.",
+      "quantifiers": "The two finite indices independently range over all three Pauli directions, corresponding to positions zero through two in the Lean vector.",
+      "scope_and_credit": "The paper names the three Pauli spin operators in § II before Eq. (2). The manuscript and Lean choose the standard x, y, z order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace identity also applies when a correlation vanishes, a marginal is singular or a correlation entry is negative.",
+      "clause": "correlation-entries",
+      "conclusion": "The trace therefore equals its own real part. The partial-trace identity identifies this real number with the manuscript's (T_AX)_{ij}.",
+      "definitions": "The Lean vecMulVec expression forms ψψ†, and chengEtAlPairOperator acts by the two indicated Pauli matrices with identity on the other qubits.",
+      "dependencies": "The identification uses the definition of the full-space trace, partial trace against identity factors, Hermiticity and cyclicity of the trace.",
+      "hypotheses": "The rank-one matrix and the tensor Pauli observable are Hermitian. Conjugating their product trace reverses the factors, and trace cyclicity leaves its value fixed.",
+      "nonvacuity": "For the all-zero basis ket the ZZ entry is one while XZ vanishes, providing examples of both a nonzero and a zero entry.",
+      "quantifiers": "Each ordered pair of Pauli directions gives a real entry for each of the three AX correlation matrices.",
+      "scope_and_credit": "The indices and observables match the spin correlation matrix of Cheng, Milne, Hall and Wiseman in Eq. (2) on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity holds for singular and zero matrices and retains the contribution of each negative entry through its square.",
+      "clause": "trace-square-sum",
+      "conclusion": "Taking the trace sums all nine squared entries. The inner two Lean sums express precisely the one-pair trace term.",
+      "definitions": "For a real matrix T the i-th diagonal entry of TTᵀ is the sum over j of T_{ij} multiplied by the same entry T_{ij}.",
+      "dependencies": "The correspondence uses real matrix multiplication and trace, and requires no extra normalization factors on the Pauli matrices.",
+      "hypotheses": "The reality check for the trace expectations makes each factor a real number, exactly as in chengEtAlCorrelation.",
+      "nonvacuity": "For the pair marginal of 0000, the sole nonzero entry is ZZ = 1, and both forms of the pair strength equal one.",
+      "quantifiers": "For each fixed X, the two finite sums range independently over three row directions and three column directions.",
+      "scope_and_credit": "Eq. (36) uses a matrix and its transpose for each pair. The equivalent scalar sums express those traces in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The basis ket 0000 attains equality through the three ZZ correlations, and it is included even though its A marginal has rank one.",
+      "clause": "universal-bound",
+      "conclusion": "The three sums of nine squares together are at most three. The comparison is non-strict, with the same direction and constant as Eq. (36).",
+      "definitions": "Each of the three trace terms is the squared Frobenius norm of the real three-by-three correlation matrix of the indicated pair.",
+      "dependencies": "Target.lean imports Mathlib and computes the full-space Pauli expectations directly. The registered upstream result supplies the separate proof of the bound.",
+      "hypotheses": "The single antecedent is unit normalization. The target places no canonical marginal, entanglement class or noise condition on the state.",
+      "nonvacuity": "The normalization domain is inhabited by 0000, and this state tests all three terms at the stated upper bound.",
+      "quantifiers": "The quantifier covers every normalized pure four-qubit ket. The outer sum runs over exactly the partners B, C and D of the fixed qubit A.",
+      "scope_and_credit": "Eq. (35) proves the canonical case in the paper. Eq. (36) is its conjecture for all pure states. Eq. (28) concerns steering volumes, a distinct proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c11797d58a4ed15a3e7abf443f02c95bfefc670ce64205fe47d98f32ead9b90f",
+  "repository": "lean4human/L4H-20261209-171717-760F-FourQubitCorrelationMonogamy",
+  "reviewer_operation": "site-review-z5cpXVhXC7e-V_nGqkt4POl8VidVMu6ZCvLAfAXB_fg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 6 paragraph quantifies Eq. (36) over all pure four-qubit states, and the page 8 conclusion repeats that question. Eq. (2) on page 2 supplies the entries of each AX correlation matrix. The clauses cover the unit ket, the three partial traces, both Pauli indices, the real expectation values, the conversion of each trace to a sum of nine squares, and the non-strict upper bound of three. The canonical restriction in Eq. (35) and the separate steering-volume question for Eq. (28) are outside the frozen proposition.",
+  "source_digest": "b47df0b44abb97e9268b7b7c945c0eb436e8e49d1e65ed5a6b7b9fff747c5625",
+  "target_id": "proposition"
+}
